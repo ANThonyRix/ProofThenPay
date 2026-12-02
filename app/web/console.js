@@ -1,10 +1,10 @@
 const $ = (id) => document.getElementById(id);
 const buttons = [...document.querySelectorAll('[data-scenario]')];
 const verdict = document.querySelector('.verdict');
-const integer = new Intl.NumberFormat('ru-RU');
+const integer = new Intl.NumberFormat('en-US');
 const codeLabels = {
-  ok: 'Совпадает', missing: 'Нет в отчёте', unexpected: 'Лишняя строка',
-  token: 'Другой токен', sender: 'Другой отправитель', recipient: 'Другой получатель', amount: 'Другая сумма',
+  ok: 'Match', missing: 'Missing from report', unexpected: 'Unexpected transfer',
+  token: 'Wrong token', sender: 'Wrong sender', recipient: 'Wrong recipient', amount: 'Amount mismatch',
 };
 let currentResult;
 let activeRequest;
@@ -20,7 +20,7 @@ function tokenAmount(raw) {
   if (raw === undefined) return '—';
   const amount = BigInt(raw);
   const fraction = (amount % 1_000_000n).toString().padStart(6, '0').replace(/0+$/, '').padEnd(2, '0');
-  return `${integer.format(amount / 1_000_000n)},${fraction}`;
+  return `${integer.format(amount / 1_000_000n)}.${fraction}`;
 }
 
 function shortHash(hash) {
@@ -31,16 +31,16 @@ function render(evidence) {
   const { decision, mode } = evidence;
   const chain = mode === 'anvil';
   verdict.dataset.result = evidence.scenario;
-  $('mode').textContent = chain ? 'Anvil · запись прогона' : 'Симуляция · локальные данные';
-  $('decision-label').textContent = decision.passed ? 'Отчёт принят' : 'Отчёт отклонён';
-  $('decision-title').textContent = decision.passed ? 'Оплата поставщику' : 'Возврат покупателю';
+  $('mode').textContent = chain ? 'Recorded Anvil run' : 'Local simulation';
+  $('decision-label').textContent = decision.passed ? 'Report accepted' : 'Report rejected';
+  $('decision-title').textContent = decision.passed ? 'Provider paid' : 'Buyer refunded';
   $('decision-detail').textContent = decision.passed
-    ? 'Все переводы совпали с записями. Условие выплаты выполнено.'
-    : 'Сумма одного перевода отличается. По истечении срока средства возвращены покупателю.';
-  $('amount-label').textContent = decision.passed ? 'Выплата из escrow' : 'Возврат из escrow';
+    ? 'Every transfer matched its receipt, so the report qualified for payout.'
+    : 'One amount differed from its receipt. The buyer reclaimed the escrow after expiry.';
+  $('amount-label').textContent = decision.passed ? 'Escrow payout' : 'Escrow refund';
   $('amount').textContent = tokenAmount(evidence.principalRaw);
   const matching = decision.checks.filter(({ code }) => code === 'ok').length;
-  $('check-count').textContent = `${matching} из ${decision.checks.length} совпали`;
+  $('check-count').textContent = `${matching} of ${decision.checks.length} matched`;
 
   $('check-rows').replaceChildren(...decision.checks.map(({ key, reported, expected, code }) => {
     const row = element('tr', undefined, code === 'ok' ? '' : 'failed');
@@ -54,10 +54,10 @@ function render(evidence) {
   }));
 
   const labels = {
-    register: 'Условия записаны в реестр', fund: 'Escrow пополнен тестовым токеном', report: 'Отчёт получен от поставщика',
-    decision: decision.passed ? 'Проверка пройдена' : 'Проверка выявила расхождение',
-    settle: decision.passed ? 'Средства выплачены поставщику' : 'Средства возвращены покупателю',
-    record: 'Результат расчёта записан в реестр',
+    register: 'Job terms recorded', fund: 'Escrow funded with test tokens', report: 'Provider submitted the report',
+    decision: decision.passed ? 'Report verified' : 'Verification found a mismatch',
+    settle: decision.passed ? 'Escrow paid the provider' : 'Escrow refunded the buyer',
+    record: 'Settlement recorded in the registry',
   };
   $('steps').replaceChildren(...evidence.steps.map((step) => {
     const item = element('li', undefined, step.kind === 'decision' ? `decision${decision.passed ? '' : ' bad'}` : '');
@@ -67,14 +67,14 @@ function render(evidence) {
     return item;
   }));
 
-  const fields = [['Хеш отчёта', decision.reportHash], ['Хеш проверок', decision.checksHash]];
-  if (evidence.contracts) fields.push(['Реестр', `${evidence.chainId} · ${evidence.contracts.registry}`],
+  const fields = [['Report hash', decision.reportHash], ['Verification hash', decision.checksHash]];
+  if (evidence.contracts) fields.push(['Registry', `${evidence.chainId} · ${evidence.contracts.registry}`],
     ['Escrow', `${evidence.paymentChainId ?? evidence.chainId} · ${evidence.contracts.escrow}`]);
   $('proof-fields').replaceChildren(...fields.flatMap(([key, value]) => [element('dt', key), element('dd', value)]));
   $('proof').hidden = false;
   $('footnote').textContent = chain
-    ? `Локальная запись: реестр ${evidence.chainId}, расчёт ${evidence.paymentChainId ?? evidence.chainId}. Тестовый токен, без HSP.`
-    : 'Симуляция на тестовых данных. Транзакции не отправлялись, HSP не вызывался.';
+    ? `Recorded Anvil run. Registry chain ${evidence.chainId} · settlement chain ${evidence.paymentChainId ?? evidence.chainId}. Test tokens only.`
+    : 'Local simulation using sample data. No transactions or HSP requests were sent.';
 }
 
 async function selectScenario(scenario) {
@@ -97,14 +97,14 @@ async function selectScenario(scenario) {
   } catch (error) {
     if (controller.signal.aborted) return;
     verdict.dataset.result = 'error';
-    $('decision-label').textContent = 'Ошибка загрузки';
-    $('decision-title').textContent = 'Доказательства недоступны';
-    $('decision-detail').textContent = 'Повторите загрузку, выбрав сценарий.';
+    $('decision-label').textContent = 'Loading failed';
+    $('decision-title').textContent = 'Evidence unavailable';
+    $('decision-detail').textContent = 'Select a scenario to try again.';
     $('check-rows').replaceChildren();
     $('steps').replaceChildren();
     $('check-count').textContent = '';
     $('proof').hidden = true;
-    $('error').textContent = 'Не удалось получить данные проверки.';
+    $('error').textContent = 'The verification data could not be loaded.';
     $('error').hidden = false;
   } finally {
     if (!controller.signal.aborted) $('inspection').setAttribute('aria-busy', 'false');

@@ -1,35 +1,37 @@
 # ProofThenPay
 
-ProofThenPay помогает двум агентам проверить выполнение задания перед выплатой. Агент-поставщик собирает отчёт о трёх событиях ERC-20. Verifier независимо сверяет отчёт с RPC. `JobRegistry` хранит условия и решение, а `JobEscrow` переводит тестовый токен поставщику после принятия отчёта или возвращает покупателю после истечения срока.
+ProofThenPay lets a buyer agent verify work before paying a provider agent. The provider collects a report on three ERC-20 transfer events. A designated verifier checks the report independently against source receipts over RPC. `JobRegistry` stores the terms and decision. `JobEscrow` pays the provider after acceptance or returns the test tokens to the buyer after expiry.
 
-## Публичный сайт
+## Public demo
 
-[ProofThenPay на Vercel](https://proofthenpay.vercel.app) показывает публичные квитанции HSP QA-пополнения, приёмки на HSK testnet и расчёта в Sepolia. Интерактивное демо содержит две отдельные записи локального прогона. Сайт обслуживается как статические файлы из `proofthenpay-site/`. Экспорт `npm run site:evidence` берёт только проверенные поля локального прогона. Для обновления production используется `vercel deploy --prod --cwd proofthenpay-site` из корня репозитория.
+The public site shows receipts for the HSP QA funding transfer, the HSK testnet decision, and the Sepolia settlement. The interactive replay shows two recorded local runs. Watch the demo video or try the workflow with a browser wallet. [ProofThenPay](https://proofthenpay.vercel.app) · [Demo video](https://proofthenpay.vercel.app/#demo-video) · [Testnet workspace](https://proofthenpay.vercel.app/testnet)
 
-Раздел `/testnet` поддерживает браузерные EVM-кошельки. Покупатель готовит задание, разворачивает escrow в Sepolia, регистрирует задание в HSK testnet и переводит тестовый USDC из кошелька. Передайте поставщику и верификатору ссылку на задание, а верификатору также хеш пополнения. После финализации в Sepolia верификатор отмечает пополнение, поставщик отправляет отчёт и скачивает JSON для проверки. Верификатор загружает JSON, проверяет исходные переводы, разрешает выплату и записывает расчёт в HSK testnet. Покупатель может вернуть средства после указанного срока, если escrow открыт.
+In `/testnet`, the buyer prepares a job, deploys escrow on Ethereum Sepolia, registers the job on HSK testnet, and sends test USDC from their wallet. Share the job link with the provider and verifier, and give the verifier the funding transaction hash. Once Sepolia finalizes the transfer, the verifier records funding. The provider submits a report and downloads the JSON file for the verifier. The verifier uploads it, checks the original transfers, authorizes payout, and records the settlement on HSK testnet. The buyer can claim a refund after the specified deadline if escrow remains open.
 
-Для нового задания нужны три разных адреса. Покупателю нужен тестовый USDC. Для подписываемых операций нужен тестовый газ на соответствующей сети. Публичный режим использует прямой перевод USDC, а квитанции HSP QA доступны на главной странице. Пересоберите клиент перед публикацией командой `npm run site:testnet`.
+A job requires three distinct addresses. The buyer needs test USDC, and each signer needs test gas on the network used for their transaction. The public workspace uses direct wallet transfers of test USDC. The home page shows the evidence from the separate HSP QA run.
 
-## Запуск
+The static site lives in `proofthenpay-site/`. `npm run site:evidence` exports the approved fields from the local run. Before deploying the site, rebuild the browser client with `npm run site:testnet`, then run `vercel deploy --prod --cwd proofthenpay-site` from the repository root.
 
-Нужны Node.js 24+ и Foundry. Установите зависимости и запустите консоль:
+## Run locally
+
+Install Node.js 24+ and Foundry, then run:
 
 ```powershell
 npm ci
 npm start
 ```
 
-Откройте `http://127.0.0.1:4173`. В базовом режиме консоль проверяет локальные тестовые данные. Она явно помечает этот режим как симуляцию.
+Open `http://127.0.0.1:4173`. The console starts in simulation mode with local sample data and labels this mode in the interface.
 
-### Сквозной прогон контрактов
+### Run the contracts end to end
 
-В первом терминале запустите локальную сеть:
+Start a local chain in one terminal:
 
 ```powershell
 anvil --host 127.0.0.1
 ```
 
-Во втором терминале из корня проекта:
+Run the following from the repository root in another terminal:
 
 ```powershell
 forge build
@@ -37,72 +39,72 @@ npm run demo:chain
 npm start
 ```
 
-По умолчанию скрипт использует один локальный Anvil с ID `31337`. Он разворачивает реестр, тестовый ERC-20 и два escrow. В первом задании сверка трёх фактических receipts разрешает выплату поставщику. Во втором одна сумма подменена, и после перевода локального времени до дедлайна токен возвращается покупателю. Консоль автоматически читает `.data/chain-evidence.json` и показывает локальные хеши транзакций. Эти прогоны используют тестовый токен без HSP.
+By default, the script uses a single Anvil chain with ID `31337`. It deploys a registry, a test ERC-20 token, and two escrow contracts. In the first job, all three receipts match and the provider receives the payout. In the second, a reported amount is changed and the script advances the local clock so the buyer can claim a refund. The console reads `.data/chain-evidence.json` and displays the local transaction hashes. These runs use a test token and do not call HSP.
 
-Для репетиции двух сетей оставьте первый Anvil для реестра и запустите второй для escrow:
+To rehearse the two-network workflow, keep the first Anvil instance for the registry and start a second one for escrow:
 
 ```powershell
 anvil --host 127.0.0.1 --port 8546 --chain-id 31338
 ```
 
-В терминале запуска демо выберите второй RPC:
+Point the demo at the second RPC endpoint:
 
 ```powershell
 $env:ANVIL_PAYMENT_RPC_URL = 'http://127.0.0.1:8546'
 npm run demo:chain
 ```
 
-Теперь результаты сверки записываются на `31337`, а выплата и возврат выполняются на `31338`. Скрипт сверяет хеш условий на обеих сетях, привязывает подпись verifier к escrow в сети расчёта и проверяет итоговые состояния по обоим RPC. В экспортированном отчёте указаны chain ID каждой транзакции. Тестовый перевод пополняет escrow в этом локальном прогоне. Фактическая интеграция HSP QA проверяется отдельным запуском.
+The script records verification on `31337` and executes payouts and refunds on `31338`. It compares the terms hash across both chains, binds the verifier’s signature to the settlement escrow, and checks the final state over both RPC endpoints. The exported evidence identifies the chain for each transaction. A local test transfer funds the escrow. Run the HSP QA integration separately.
 
-### Реестр на HSK testnet
+### HSK testnet registry
 
-`JobRegistry` развёрнут в сети `133`. Runtime-bytecode сверён с локальной сборкой. [Контракт](https://testnet-explorer.hskchain.net/address/0x93544cb84a3877b97cd00a7926b9ffa9601e1e7e) · [Транзакция](https://testnet-explorer.hskchain.net/tx/0x4c5246fd89f615da7ab250a13ab2a21044d38e810a3cdd85bfdadea8cd097be2)
+`JobRegistry` is deployed on chain `133`. Its runtime bytecode was checked against the local build. [Contract](https://testnet-explorer.hskchain.net/address/0x93544cb84a3877b97cd00a7926b9ffa9601e1e7e) · [Deployment transaction](https://testnet-explorer.hskchain.net/tx/0x4c5246fd89f615da7ab250a13ab2a21044d38e810a3cdd85bfdadea8cd097be2)
 
-`npm run registry:testnet` проверяет квитанцию известного деплоя либо предварительно оценивает газ. Создать первый деплой позволяет явный аргумент `--broadcast`. После записи хеша повторный вызов проверяет ту же транзакцию. Скрипт работает только с chain ID `133` и ключом тестового кошелька из `.env`.
+`npm run registry:testnet` checks a known deployment receipt or estimates gas for a first deployment. Pass `--broadcast` to deploy. Once the transaction hash is saved, subsequent runs check that same transaction. The script requires chain ID `133` and a test wallet key from the local `.env`.
 
-### Агент-поставщик и отдельная проверка по RPC
+### Collect a report and verify it independently
 
-`input.json` принимает объект `input` с полями `chainId` и `items`. В `items` ровно три разных пары `txHash` и `logIndex` в выбранной сети. `collect` формирует отчёт и его хеш. `verify` проверяет этот отчёт или JSON, скачанный из режима Anvil, через свой RPC-клиент. RPC должен видеть ту же локальную сеть и те же блоки.
+In `input.json`, set an `input` object with `chainId` and `items`. Provide exactly three distinct `txHash` and `logIndex` pairs from the selected network. The `collect` command builds a report and its hash. The `verify` command checks that report or an exported Anvil report using its own RPC client. Point the verifier at the same chain and blocks.
 
 ```powershell
 npm run report -- collect input.json http://127.0.0.1:8545
 npm run report -- verify proofthenpay-accepted.json http://127.0.0.1:8545
 ```
 
-`verify` возвращает код `1`, если отчёт не принят. Недоступность источника выводится отдельной ошибкой. Для проверки HSK testnet подставьте его RPC, `chainId` `133` и три реальных события этой сети.
+`verify` exits with code `1` when it rejects a report. It reports an unavailable source RPC as a separate error. To use HSK testnet, choose its RPC, set `chainId` to `133`, and supply three real events from that chain.
 
 ## HSP QA
 
-Платёжный CLI использует официальный MCP Gateway. Он рассчитан на EIP-3009 и QA-сети `133`, `84532` и `11155111`. Совместимость контрактного получателя проверяется первым QA-прогоном после подтверждения IP allowlist. Основной сценарий консоли и контракты не зависят от наличия доступа к HSP.
+The payment CLI uses the official MCP Gateway. It supports EIP-3009 on QA networks `133`, `84532`, and `11155111`. Test contract recipients with a small QA run after HSP Operations approves the egress IP. The contract demo and local console work without gateway access.
 
-`npm run hsp -- doctor` выполняет локальную диагностику без запросов к Gateway. Он показывает, задано ли подтверждение allowlist, сохранён ли черновик и настроен ли секрет в ожидаемом формате. С путём к `checkout.local.json` команда также проверяет конфигурацию и соответствие адреса ключу. Она не выводит ключ. Черновик заявки находится в `.data/hsp/allowlist-request.txt` после проверки исходящего IP и подходит для [официального чата поддержки](https://t.me/+o8jNDBE_cf44NWFl). Если изменится исходящий маршрут клиента, укажите в заявке новый IP.
+`npm run hsp -- doctor` runs locally. It checks the allowlist flag, the checkout draft, and the format of the local signing configuration. If you pass the path to `checkout.local.json`, it also checks that the configured payer matches the signing key. The command reports the check results without printing the key. If your workspace already contains `.data/hsp/allowlist-request.txt`, verify the public egress IP before using the draft with the [official support chat](https://t.me/+o8jNDBE_cf44NWFl). Provide the updated IP if the client's egress route changes.
 
-После одобрения исходящего IP HSP Operations укажите `HSP_QA_ALLOWLISTED=1` и запросите актуальные схемы и конфигурацию:
+After HSP Operations approves the egress IP, set `HSP_QA_ALLOWLISTED=1` and query the current tool schemas and network configuration:
 
 ```powershell
 npm run hsp -- tools
 npm run hsp -- config
 ```
 
-Для первой проверки используйте `QaRecipientProbe`. Он принимает обычный перевод ERC-20 на свой адрес. Вызвать возврат может любой, но токен уходит только на `REFUND_TO`, заданный при развёртывании. Контракт разрешает создание только в перечисленных QA-сетях и локальном Anvil. Сначала выберите токен по ответу Gateway и подготовьте тестовый газ. Пример для PowerShell с заранее заданными `$qaRpc`, `$qaToken` и `$qaPayer`:
+Use `QaRecipientProbe` for the first contract-recipient check. It accepts a standard ERC-20 transfer. Anyone can trigger a refund, and the contract sends the tokens only to the `REFUND_TO` address set at deployment. You can deploy the probe on the supported QA networks or local Anvil. Use the gateway’s configured token and fund the deployer with test gas. The following command assumes `$qaRpc`, `$qaToken`, and `$qaPayer` are already set:
 
 ```powershell
 forge create contracts/src/QaRecipientProbe.sol:QaRecipientProbe --rpc-url $qaRpc --account hsp-deployer --broadcast --constructor-args $qaToken $qaPayer
 ```
 
-Используйте адрес развернутого probe как `payTo`. После финализации платежа сохраните `flowId`, `paymentRequestId`, verified `Transfer` из `status` и адрес probe. Для пробного возврата `cast send $qaProbe 'refund()' --rpc-url $qaRpc --account hsp-deployer` отправляет вызов в ту же тестовую сеть. Проверьте, что ERC-20 ушёл на `$qaPayer` и у probe нет остатка. Этот эксперимент подтверждает совместимость Gateway с контрактным получателем. Сквозной тест `JobEscrow` выполняется отдельно.
+Set `payTo` to the deployed probe address. Once the payment finalizes, save the `flowId`, `paymentRequestId`, verified `Transfer` from `status`, and the probe address. Run `cast send $qaProbe 'refund()' --rpc-url $qaRpc --account hsp-deployer` on the same testnet. Confirm that the ERC-20 tokens reached `$qaPayer` and that the probe has a zero balance. This checks contract-recipient support. The end-to-end `JobEscrow` run is a separate test.
 
-Для пробного расчёта создайте локальный `checkout.local.json` со следующими полями:
+Create a local `checkout.local.json` with the following fields:
 
-| Поле | Что указать |
+| Field | Value |
 | --- | --- |
-| `jobId` | Уникальный идентификатор попытки. Используйте латинские буквы, цифры, `_` и `-`. |
-| `merchant`, `payer`, `payTo` | Точное имя команды в HSP, адрес отдельного тестового кошелька и адрес принимающего escrow. |
-| `chainId`, `token`, `rpc` | Идентификатор тестовой сети, адрес EIP-3009 токена по `get_chain_config` и HTTPS RPC этой сети. |
-| `minimumCreditRaw`, `maxAuthorizationRaw` | Согласованный минимум зачисления и максимальная сумма авторизации с учётом комиссии. Целые единицы токена задаются десятичными строками. |
-| `cart` | Cart Mandate по текущей схеме `create_order` и официальному руководству HSP, с теми же токеном и сетью. Стоимость услуг указывается в USD. |
+| `jobId` | A unique attempt identifier using ASCII letters, digits, underscores, and hyphens. |
+| `merchant`, `payer`, `payTo` | The exact team name in HSP, a dedicated test wallet address, and the receiving escrow address. |
+| `chainId`, `token`, `rpc` | The testnet ID, the EIP-3009 token from `get_chain_config`, and the HTTPS RPC for that network. |
+| `minimumCreditRaw`, `maxAuthorizationRaw` | The agreed minimum credit and maximum authorization including fees, as decimal strings in the token’s smallest unit. |
+| `cart` | A Cart Mandate matching the current `create_order` schema and gateway guide. Use the configured token and chain, and price the service in USD. |
 
-Перед `pay` настройте отдельный кошелёк для QA. `npm run hsp` читает локальный игнорируемый `.env` и принимает `HSP_QA_PRIVATE_KEY` либо существующее поле `wallet`. CLI требует отдельного явного подтверждения для подписи и отправки.
+Set up a dedicated QA wallet before running `pay`. `npm run hsp` reads the ignored local `.env` and accepts `HSP_QA_PRIVATE_KEY` or the existing `wallet` entry. The CLI asks for separate confirmations before signing and submitting.
 
 ```powershell
 npm run hsp -- create checkout.local.json
@@ -110,17 +112,17 @@ npm run hsp -- pay checkout.local.json
 npm run hsp -- status checkout.local.json
 ```
 
-Идентификаторы и маркеры попыток хранятся в `.data/hsp/`. При сетевом сбое после отправки используйте `status` с тем же заданием. Состояние `payment-safe` ещё не считается финальным. При `payment-finalized` CLI проверяет атрибуцию команды, chain ID и конкретный ERC-20 `Transfer` через RPC. Пока этот CLI и локальный прогон контрактов запускаются раздельно. [Руководство HSP QA](https://dorahacks.io/hackathon/hskchainseoul/agentic-payment-guide)
+Order IDs and attempt markers are stored in `.data/hsp/`. After a network error during or after submission, query `status` for the same job. `payment-safe` reports the gateway’s intermediate status. On `payment-finalized`, the CLI checks team attribution, chain ID, and the exact ERC-20 `Transfer` over RPC. The payment CLI and local contract demo run separately. [HSP QA guide](https://dorahacks.io/hackathon/hskchainseoul/agentic-payment-guide)
 
-### Проверка `JobEscrow` в двух тестовых сетях
+### Test JobEscrow across both testnets
 
-`npm run escrow:qa -- prepare` готовит одно задание `ptp-jobescrow-qa-01`. Команда создаёт три тестовых перевода в HSK testnet, разворачивает `JobEscrow` в Ethereum Sepolia, регистрирует задание и сверяет хеш условий на обеих сетях. Она использует тестовый газ. Локальные данные и ключи отдельных тестовых ролей хранятся в `.data/hsp/ptp-jobescrow-qa-01/`. Повторный запуск проверяет те же транзакции по сохранённым хешам.
+`npm run escrow:qa -- prepare` prepares a job named `ptp-jobescrow-qa-01`. It creates three test transfers on HSK testnet, deploys `JobEscrow` on Ethereum Sepolia, registers the job, and compares the terms hash on both networks. It uses test gas. Local state and test-role keys are stored in `.data/hsp/ptp-jobescrow-qa-01/`. A repeat run checks the original transactions using the saved hashes.
 
-В HSP-заказе используйте `jobId` `ptp-jobescrow-qa-01`, адрес `escrow` из `prepared.json` и цену 1 USD. После отправки платежа `npm run escrow:qa -- settle` опрашивает HSP до 30 минут. Для атрибуции заказа подходят `payment-safe` и `payment-finalized` с `attribution_verified=true`. При ошибке `30001` команда использует сохранённую атрибуцию того же заказа. Явный отказ HSP останавливает расчёт.
+Use `ptp-jobescrow-qa-01` as the HSP `jobId`, the `escrow` address from `prepared.json`, and a price of USD 1. After payment, `npm run escrow:qa -- settle` polls HSP for up to 30 minutes. It accepts `payment-safe` and `payment-finalized` as evidence of attribution when `attribution_verified=true`. If the gateway subsequently returns `30001`, the command uses the saved attribution for that exact order. An explicit HSP rejection stops settlement.
 
-Два RPC Sepolia должны подтвердить один и тот же канонический финализированный блок и точный перевод одобренной суммы USDC до дедлайна. Команда сохраняет статус HSP и подтверждение сети в `funding-verification.json`, затем записывает приёмку в HSK testnet, проводит выплату поставщику и сохраняет `settled.json`. `npm run escrow:qa -- verify-funding` выполняет ту же проверку пополнения без подписи и отправки транзакций.
+Two Sepolia RPC endpoints must confirm the same canonical finalized block and the exact authorized USDC transfer before the deadline. The command records the gateway status and chain verification in `funding-verification.json`, records acceptance on HSK testnet, pays the provider, and saves `settled.json`. `npm run escrow:qa -- verify-funding` runs the same funding check without signing or submitting a transaction.
 
-## Тесты и статус
+## Tests and project status
 
 ```powershell
 npm test
@@ -128,4 +130,8 @@ npm run typecheck
 npm run test:contracts
 ```
 
-Локальные сценарии выплаты и возврата реализованы. Реестр развёрнут на HSK testnet. В тестовых сетях подтверждён цикл от реального HSP QA-пополнения `JobEscrow` до выплаты после проверки отчёта. Первую выплату провели после ручной проверки финальности Sepolia. На том же платеже проверена автоматическая проверка финальности при ошибке статуса HSP. Отдельная LLM-интеграция требует сквозной проверки. Квитанции, правила подачи и сценарий питча описаны в [ProofThenPay.md](ProofThenPay.md).
+The local demo covers both payouts and refunds. The registry is live on HSK testnet. On public testnets, the official HSP QA Gateway funded `JobEscrow` and the verifier approved the report before payout. The first payout used a manual Sepolia finality check. The automated fallback was subsequently tested against the same payment after the HSP status error. A separate LLM integration still needs end-to-end validation. See [the project plan and receipts](ProofThenPay.md) for the submission details and complete testnet evidence.
+
+## Contributing
+
+Use English for documentation, interface text, code comments, and commit messages.
