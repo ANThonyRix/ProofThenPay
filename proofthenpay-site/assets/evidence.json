@@ -1,0 +1,332 @@
+{
+  "accepted": {
+    "scenario": "accepted",
+    "mode": "anvil",
+    "chainId": 31337,
+    "paymentChainId": 31338,
+    "jobId": "0x4d17d4db1358f94a728a57b9cf749fca720aae11c74079e4d1da3a791634fb8e",
+    "principalRaw": "60000",
+    "state": "paid",
+    "contracts": {
+      "registry": "0xb7f8bc63bbcad18155201308c8f3540b07f84f5e",
+      "escrow": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+      "token": "0x5fbdb2315678afecb367f032d93f642f64180aa3"
+    },
+    "input": {
+      "chainId": 31337,
+      "items": [
+        {
+          "txHash": "0x63b93654e2f1fe9480f514e28887800c15b4b573d0c1bd6791384cf109f98f69",
+          "logIndex": 0
+        },
+        {
+          "txHash": "0x8b38f5f6e157ef1c407e9f7ab3c5e21c5c9074176d4d4a255a0ef954244dbe2d",
+          "logIndex": 0
+        },
+        {
+          "txHash": "0xb9500703ac241278a791ae41d2f61540c289bf258060347156ee389f1d57df3d",
+          "logIndex": 0
+        }
+      ]
+    },
+    "report": [
+      {
+        "txHash": "0x63b93654e2f1fe9480f514e28887800c15b4b573d0c1bd6791384cf109f98f69",
+        "logIndex": 0,
+        "token": "0xa51c1fc2f0d1a1b8494ed1fe312d7c3a78ed91c0",
+        "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+        "to": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+        "amountRaw": "18400000"
+      },
+      {
+        "txHash": "0x8b38f5f6e157ef1c407e9f7ab3c5e21c5c9074176d4d4a255a0ef954244dbe2d",
+        "logIndex": 0,
+        "token": "0xa51c1fc2f0d1a1b8494ed1fe312d7c3a78ed91c0",
+        "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+        "to": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+        "amountRaw": "24000000"
+      },
+      {
+        "txHash": "0xb9500703ac241278a791ae41d2f61540c289bf258060347156ee389f1d57df3d",
+        "logIndex": 0,
+        "token": "0xa51c1fc2f0d1a1b8494ed1fe312d7c3a78ed91c0",
+        "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+        "to": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+        "amountRaw": "12000000"
+      }
+    ],
+    "decision": {
+      "passed": true,
+      "reportHash": "0x5a40fa8569cb10d815e6b98655b504fa251ccd5ff69a9ba9b6bf96357cb7c5ce",
+      "checksHash": "0x0545c7b0442e364f85963476f7f59b7e354ad9555b4796f5485df25013ee38a2",
+      "checks": [
+        {
+          "key": {
+            "txHash": "0x63b93654e2f1fe9480f514e28887800c15b4b573d0c1bd6791384cf109f98f69",
+            "logIndex": 0
+          },
+          "code": "ok",
+          "expected": {
+            "txHash": "0x63b93654e2f1fe9480f514e28887800c15b4b573d0c1bd6791384cf109f98f69",
+            "logIndex": 0,
+            "token": "0xa51c1fc2f0d1a1b8494ed1fe312d7c3a78ed91c0",
+            "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+            "to": "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
+            "amountRaw": "18400000"
+          },
+          "reported": {
+            "txHash": "0x63b93654e2f1fe9480f514e28887800c15b4b573d0c1bd6791384cf109f98f69",
+            "logIndex": 0,
+            "token": "0xa51c1fc2f0d1a1b8494ed1fe312d7c3a78ed91c0",
+            "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+            "to": "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
+            "amountRaw": "18400000"
+          }
+        },
+        {
+          "key": {
+            "txHash": "0x8b38f5f6e157ef1c407e9f7ab3c5e21c5c9074176d4d4a255a0ef954244dbe2d",
+            "logIndex": 0
+          },
+          "code": "ok",
+          "expected": {
+            "txHash": "0x8b38f5f6e157ef1c407e9f7ab3c5e21c5c9074176d4d4a255a0ef954244dbe2d",
+            "logIndex": 0,
+            "token": "0xa51c1fc2f0d1a1b8494ed1fe312d7c3a78ed91c0",
+            "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+            "to": "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
+            "amountRaw": "24000000"
+          },
+          "reported": {
+            "txHash": "0x8b38f5f6e157ef1c407e9f7ab3c5e21c5c9074176d4d4a255a0ef954244dbe2d",
+            "logIndex": 0,
+            "token": "0xa51c1fc2f0d1a1b8494ed1fe312d7c3a78ed91c0",
+            "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+            "to": "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
+            "amountRaw": "24000000"
+          }
+        },
+        {
+          "key": {
+            "txHash": "0xb9500703ac241278a791ae41d2f61540c289bf258060347156ee389f1d57df3d",
+            "logIndex": 0
+          },
+          "code": "ok",
+          "expected": {
+            "txHash": "0xb9500703ac241278a791ae41d2f61540c289bf258060347156ee389f1d57df3d",
+            "logIndex": 0,
+            "token": "0xa51c1fc2f0d1a1b8494ed1fe312d7c3a78ed91c0",
+            "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+            "to": "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
+            "amountRaw": "12000000"
+          },
+          "reported": {
+            "txHash": "0xb9500703ac241278a791ae41d2f61540c289bf258060347156ee389f1d57df3d",
+            "logIndex": 0,
+            "token": "0xa51c1fc2f0d1a1b8494ed1fe312d7c3a78ed91c0",
+            "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+            "to": "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
+            "amountRaw": "12000000"
+          }
+        }
+      ]
+    },
+    "steps": [
+      {
+        "kind": "register",
+        "chainId": 31337,
+        "hash": "0x2394a1048115b1190fe1e53bbe7c71f67ee34c0fb8c4521b2fb5b5037c559692"
+      },
+      {
+        "kind": "fund",
+        "chainId": 31338,
+        "hash": "0x4f7dde6feb2e3abf577681373d13517b82b03e197aafd823b8202f8aaad5f450"
+      },
+      {
+        "kind": "report",
+        "chainId": 31337,
+        "hash": "0xb7e1116cae86c037387ae906023cb374acd26d15545169726645e0cdc18b9bbf"
+      },
+      {
+        "kind": "decision",
+        "chainId": 31337,
+        "hash": "0x0c1282c56d153db472d3980157d6d49b621a256521b6ecdd1859203b179c7fb5"
+      },
+      {
+        "kind": "settle",
+        "chainId": 31338,
+        "hash": "0x04dae15de2f63d93001b10a13a8d1a5e16f0499b074248f1b5f6cbe91b770c43"
+      },
+      {
+        "kind": "record",
+        "chainId": 31337,
+        "hash": "0x60c5cd49cc6f089ea08eaad233edd1cbca342200624f648983408644a7dbddc0"
+      }
+    ]
+  },
+  "rejected": {
+    "scenario": "rejected",
+    "mode": "anvil",
+    "chainId": 31337,
+    "paymentChainId": 31338,
+    "jobId": "0x7667d02e49be57d91aa9531f453a977c059dd3035e4aee0d07165a27bcabde2b",
+    "principalRaw": "60000",
+    "state": "refunded",
+    "contracts": {
+      "registry": "0xb7f8bc63bbcad18155201308c8f3540b07f84f5e",
+      "escrow": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+      "token": "0x5fbdb2315678afecb367f032d93f642f64180aa3"
+    },
+    "input": {
+      "chainId": 31337,
+      "items": [
+        {
+          "txHash": "0x63b93654e2f1fe9480f514e28887800c15b4b573d0c1bd6791384cf109f98f69",
+          "logIndex": 0
+        },
+        {
+          "txHash": "0x8b38f5f6e157ef1c407e9f7ab3c5e21c5c9074176d4d4a255a0ef954244dbe2d",
+          "logIndex": 0
+        },
+        {
+          "txHash": "0xb9500703ac241278a791ae41d2f61540c289bf258060347156ee389f1d57df3d",
+          "logIndex": 0
+        }
+      ]
+    },
+    "report": [
+      {
+        "txHash": "0x63b93654e2f1fe9480f514e28887800c15b4b573d0c1bd6791384cf109f98f69",
+        "logIndex": 0,
+        "token": "0xa51c1fc2f0d1a1b8494ed1fe312d7c3a78ed91c0",
+        "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+        "to": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+        "amountRaw": "18400000"
+      },
+      {
+        "txHash": "0x8b38f5f6e157ef1c407e9f7ab3c5e21c5c9074176d4d4a255a0ef954244dbe2d",
+        "logIndex": 0,
+        "token": "0xa51c1fc2f0d1a1b8494ed1fe312d7c3a78ed91c0",
+        "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+        "to": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+        "amountRaw": "25000000"
+      },
+      {
+        "txHash": "0xb9500703ac241278a791ae41d2f61540c289bf258060347156ee389f1d57df3d",
+        "logIndex": 0,
+        "token": "0xa51c1fc2f0d1a1b8494ed1fe312d7c3a78ed91c0",
+        "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+        "to": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+        "amountRaw": "12000000"
+      }
+    ],
+    "decision": {
+      "passed": false,
+      "reportHash": "0x3828fc6406146db1e46db89a4ff68e1f8b8f511020a2909bd6abcbe15a50e578",
+      "checksHash": "0xb94b690b6221f5517381594d0bd006f4d692a5947211d4ded05720aa530aa207",
+      "checks": [
+        {
+          "key": {
+            "txHash": "0x63b93654e2f1fe9480f514e28887800c15b4b573d0c1bd6791384cf109f98f69",
+            "logIndex": 0
+          },
+          "code": "ok",
+          "expected": {
+            "txHash": "0x63b93654e2f1fe9480f514e28887800c15b4b573d0c1bd6791384cf109f98f69",
+            "logIndex": 0,
+            "token": "0xa51c1fc2f0d1a1b8494ed1fe312d7c3a78ed91c0",
+            "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+            "to": "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
+            "amountRaw": "18400000"
+          },
+          "reported": {
+            "txHash": "0x63b93654e2f1fe9480f514e28887800c15b4b573d0c1bd6791384cf109f98f69",
+            "logIndex": 0,
+            "token": "0xa51c1fc2f0d1a1b8494ed1fe312d7c3a78ed91c0",
+            "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+            "to": "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
+            "amountRaw": "18400000"
+          }
+        },
+        {
+          "key": {
+            "txHash": "0x8b38f5f6e157ef1c407e9f7ab3c5e21c5c9074176d4d4a255a0ef954244dbe2d",
+            "logIndex": 0
+          },
+          "code": "amount",
+          "expected": {
+            "txHash": "0x8b38f5f6e157ef1c407e9f7ab3c5e21c5c9074176d4d4a255a0ef954244dbe2d",
+            "logIndex": 0,
+            "token": "0xa51c1fc2f0d1a1b8494ed1fe312d7c3a78ed91c0",
+            "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+            "to": "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
+            "amountRaw": "24000000"
+          },
+          "reported": {
+            "txHash": "0x8b38f5f6e157ef1c407e9f7ab3c5e21c5c9074176d4d4a255a0ef954244dbe2d",
+            "logIndex": 0,
+            "token": "0xa51c1fc2f0d1a1b8494ed1fe312d7c3a78ed91c0",
+            "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+            "to": "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
+            "amountRaw": "25000000"
+          }
+        },
+        {
+          "key": {
+            "txHash": "0xb9500703ac241278a791ae41d2f61540c289bf258060347156ee389f1d57df3d",
+            "logIndex": 0
+          },
+          "code": "ok",
+          "expected": {
+            "txHash": "0xb9500703ac241278a791ae41d2f61540c289bf258060347156ee389f1d57df3d",
+            "logIndex": 0,
+            "token": "0xa51c1fc2f0d1a1b8494ed1fe312d7c3a78ed91c0",
+            "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+            "to": "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
+            "amountRaw": "12000000"
+          },
+          "reported": {
+            "txHash": "0xb9500703ac241278a791ae41d2f61540c289bf258060347156ee389f1d57df3d",
+            "logIndex": 0,
+            "token": "0xa51c1fc2f0d1a1b8494ed1fe312d7c3a78ed91c0",
+            "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+            "to": "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
+            "amountRaw": "12000000"
+          }
+        }
+      ]
+    },
+    "steps": [
+      {
+        "kind": "register",
+        "chainId": 31337,
+        "hash": "0x51ce71a26c28cc759bfe8668c955f1e18a933969ab47aa3ff5680ba7ffbd4a50"
+      },
+      {
+        "kind": "fund",
+        "chainId": 31338,
+        "hash": "0xc84d172fdca368ca90ae5e857feec264a2420b32185e6f50a3fb05e522c96d64"
+      },
+      {
+        "kind": "report",
+        "chainId": 31337,
+        "hash": "0x1e77f6136bfa9a74cc3d636e2be30962da4a7326781c964b9f2e370c487c3f85"
+      },
+      {
+        "kind": "decision",
+        "chainId": 31337,
+        "hash": "0x450f0bef2a29ef2c2fa926e69152d3334bb919fd408830bf2b828a15acfc5109"
+      },
+      {
+        "kind": "settle",
+        "chainId": 31338,
+        "hash": "0x5bf6deb8dc22a07fa1f1c49fd95be4823e511a8e8d71e46b168c91964a0f0c19"
+      },
+      {
+        "kind": "record",
+        "chainId": 31337,
+        "hash": "0xd69dc59a1b23f08787c069ac16926a24d53989d558c4447c06cb8264df067a1f"
+      }
+    ]
+  }
+}

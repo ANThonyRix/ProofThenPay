@@ -1,0 +1,49 @@
+.workspace-nav .text-link { text-align: right; }
+.workspace { padding-block: clamp(34px, 6vw, 75px) 64px; }
+.workspace-head { display: grid; grid-template-columns: 1fr minmax(240px, 320px); gap: 28px; align-items: end; margin-bottom: 28px; }
+.workspace h1 { font-size: clamp(38px, 5vw, 67px); letter-spacing: -.04em; line-height: 1.03; }
+.workspace-head p { margin-top: 12px; color: var(--muted); max-width: 62ch; }
+.wallet-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; }
+.wallet-controls label, .wallet-controls select, #wallet-status { width: 100%; }
+#wallet-status { margin: 0; overflow-wrap: anywhere; font-size: 13px; }
+.workspace-layout { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); border: 1px solid var(--line); border-radius: 12px; background: var(--white); }
+.workspace-panel, .workspace-record { min-width: 0; padding: clamp(18px, 4vw, 38px); }
+.workspace-record { border-inline-start: 1px solid var(--line); background: #edf0e4; border-radius: 0 12px 12px 0; }
+.workspace h2 { font-size: clamp(23px, 3vw, 32px); line-height: 1.15; letter-spacing: -.03em; }
+.workspace-form { display: grid; gap: 11px; margin-top: 18px; }
+.workspace label { display: grid; gap: 5px; font-size: 13px; font-weight: 700; }
+.workspace :is(input, textarea, select) { width: 100%; min-width: 0; padding: 9px 10px; border: 1px solid #a6b39f; border-radius: 6px; background: var(--white); color: var(--ink); font: inherit; }
+.workspace input::placeholder { color: var(--muted); }
+.workspace textarea { resize: vertical; line-height: 1.4; font: 12px/1.45 var(--mono); }
+.field-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.field-help { margin-top: -7px; color: var(--muted); font-size: 13px; }
+.workspace .button, .workspace-link { justify-self: start; }
+.workspace .secondary { border-color: #a6b39f; background: var(--white); }
+.workspace-link { width: fit-content; border: 0; background: none; color: var(--good); font-size: 14px; font-weight: 700; text-decoration: underline; text-underline-offset: .24em; padding: 5px 0; overflow-wrap: anywhere; }
+.workspace .button { max-width: 100%; text-align: center; white-space: normal; }
+.open-section { margin-top: 26px; border-top: 1px solid var(--line); padding-top: 23px; }
+.record-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+#record-title { scroll-margin-top: 22px; }
+#record-empty { margin-top: 14px; max-width: 42ch; color: var(--muted); }
+.record-state { margin-block: 15px 8px; font-weight: 750; color: var(--good); }
+#record-fields { margin-bottom: 15px; }
+#record-fields > div { display: grid; grid-template-columns: minmax(90px, .32fr) minmax(0, 1fr); gap: 10px; padding-block: 7px; border-top: 1px solid #c9d2bf; font-size: 13px; }
+#record-fields dt { color: var(--muted); }
+#record-fields dd { overflow-wrap: anywhere; }
+#last-transaction { display: block; margin-top: 6px; }
+#job-actions:not(:empty) { border-top: 1px solid #c9d2bf; padding-top: 16px; }
+.workspace-message { margin-bottom: 16px; border: 1px solid #a6b39f; border-radius: 6px; padding: 10px 12px; overflow-wrap: anywhere; background: #e7efda; }
+.workspace-message[data-error='true'] { background: var(--bad-bg); color: var(--bad); border-color: #d6b29f; }
+#open-status { margin-bottom: 0; }
+.workspace-faq { margin-top: clamp(32px, 7vw, 68px); padding-top: 24px; border-top: 1px solid var(--line); scroll-margin-top: 22px; }
+.workspace-faq > div:first-child p { max-width: 34ch; margin: 10px 0 13px; color: var(--muted); }
+.workspace-faq .faq-items ul { max-width: 63ch; margin: 0 0 19px; padding-left: 23px; color: var(--muted); font-size: 15px; }
+.faq-fields { margin: 0 0 14px; }
+.faq-fields div { padding-block: 9px; border-top: 1px solid var(--line); font-size: 15px; }
+.faq-fields dt { font-weight: 700; }
+.faq-fields dd { color: var(--muted); }
+@media (max-width: 770px) {
+  .workspace-head, .workspace-layout { grid-template-columns: 1fr; }
+  .workspace-record { border-inline-start: 0; border-top: 1px solid var(--line); border-radius: 0 0 12px 12px; }
+  .workspace :is(input, textarea, select) { font-size: 16px; }
+}

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en" data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151e17">
+  <meta name="description" content="Create and settle a ProofThenPay testnet job with your browser wallet.">
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/testnet.css">
+  <script type="module" src="/assets/testnet.js"></script>
+  <title>Testnet workspace | ProofThenPay</title>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap nav workspace-nav">
+      <a class="brand" href="/" aria-label="ProofThenPay home"><span class="brand-mark" aria-hidden="true"></span>ProofThenPay</a>
+      <a class="text-link" href="/#on-chain">View HSP QA evidence</a>
+    </div>
+  </header>
+
+  <main id="main" class="wrap workspace">
+    <div class="workspace-head">
+      <div>
+        <h1>Testnet workspace</h1>
+        <p>Fund a job with test USDC, verify a transfer report, and release or refund escrow. The registry runs on HSK testnet. Payments are direct wallet transfers on Sepolia.</p>
+      </div>
+      <div class="wallet-controls">
+        <label for="wallet-provider" id="wallet-label" hidden>Browser wallet</label>
+        <select id="wallet-provider" hidden></select>
+        <button type="button" class="button primary" id="connect" disabled>Connect wallet</button>
+        <button type="button" class="button secondary" id="disconnect" hidden>Disconnect</button>
+        <a class="button secondary" href="#faq" data-workspace-jump="faq-title">FAQ</a>
+        <p id="wallet-status" role="status">Searching for a browser wallet…</p>
+      </div>
+    </div>
+
+    <noscript><p class="workspace-message">Enable JavaScript to connect a wallet and use the workspace.</p></noscript>
+    <p id="workspace-status" class="workspace-message" role="status" hidden></p>
+
+    <div class="workspace-layout">
+      <div class="workspace-panel">
+        <section aria-labelledby="create-title">
+          <h2 id="create-title" tabindex="-1">Create a job</h2>
+          <form id="create-form" class="workspace-form">
+            <label>Provider wallet <input name="provider" placeholder="0x…" required maxlength="42" spellcheck="false" autocomplete="off"></label>
+            <label>Verifier wallet <input name="verifier" placeholder="0x…" required maxlength="42" spellcheck="false" autocomplete="off"></label>
+            <div class="field-pair">
+              <label>Test USDC <input name="amount" inputmode="decimal" value="1" maxlength="18" required></label>
+              <label>Delivery window (hours) <input name="hours" type="number" min="2" max="72" value="24" required></label>
+            </div>
+            <label for="references">Sepolia transfer references</label>
+            <p class="field-help" id="references-help">Three lines, each with a transaction hash and its log index separated by a space.</p>
+            <textarea id="references" name="references" rows="3" maxlength="300" aria-describedby="references-help" spellcheck="false" required></textarea>
+            <button type="button" class="workspace-link" id="use-sample">Use sample transfers</button>
+            <button type="submit" class="button primary" id="prepare" disabled>Prepare job</button>
+          </form>
+        </section>
+        <section class="open-section" aria-labelledby="open-title">
+          <h2 id="open-title">Open a job</h2>
+          <form id="open-form" class="workspace-form">
+            <label>Job link or ID <input name="job" required maxlength="1200" placeholder="Paste a ProofThenPay job link" autocomplete="off" spellcheck="false" aria-describedby="open-status"></label>
+            <button type="submit" class="button secondary">Open job</button>
+            <p id="open-status" class="workspace-message" role="status" hidden></p>
+          </form>
+        </section>
+      </div>
+
+      <section class="workspace-record" aria-labelledby="record-title">
+        <div class="record-heading">
+          <h2 id="record-title" tabindex="-1">Job record</h2>
+          <button type="button" class="workspace-link" id="refresh" hidden>Refresh</button>
+        </div>
+        <p id="record-empty">Prepare a job or open a shared job link to view its status and take your next step.</p>
+        <div id="record" hidden>
+          <p class="record-state" id="record-state"></p>
+          <dl id="record-fields"></dl>
+          <button type="button" class="button secondary" id="share" hidden>Copy job link</button>
+          <a id="last-transaction" class="workspace-link" hidden>View latest transaction</a>
+          <div id="job-actions" class="workspace-form"></div>
+        </div>
+      </section>
+    </div>
+
+    <section class="workspace-faq faq-layout" id="faq" aria-labelledby="faq-title">
+      <div>
+        <h2 id="faq-title" tabindex="-1">How to use ProofThenPay</h2>
+        <p>Each role connects its wallet and follows the available actions in <strong>Job record</strong>.</p>
+        <a class="workspace-link" href="#create-title" data-workspace-jump="create-title">Back to Create a job</a>
+      </div>
+      <div class="faq-items">
+        <details open>
+          <summary>What do I enter in Create a job?</summary>
+          <p>Connect the buyer’s wallet first. The app uses its public address as the refund address.</p>
+          <dl class="faq-fields">
+            <div><dt>Provider wallet</dt><dd>The public <code>0x…</code> address that submits the report and receives the payout.</dd></div>
+            <div><dt>Verifier wallet</dt><dd>The public <code>0x…</code> address that confirms funding, checks the report, and authorizes payout.</dd></div>
+            <div><dt>Test USDC</dt><dd>The agreed payout on Sepolia. Enter <code>1</code> to try the flow with one test USDC.</dd></div>
+            <div><dt>Delivery window (hours)</dt><dd>How long the provider has to submit the report from the time you prepare the job. Choose 2–72 hours. The default is 24.</dd></div>
+            <div><dt>Sepolia transfer references</dt><dd>Enter three distinct ERC-20 transfer events for the report. On each line, paste the transaction hash, a space, and the transfer’s log index from the receipt. Select <strong>Use sample transfers</strong> to fill all three lines with a working example.</dd></div>
+          </dl>
+          <p>Keep all three roles on different addresses. <strong>Prepare job</strong> checks the transfer references and creates a browser draft you can review before signing.</p>
+        </details>
+        <details>
+          <summary>Which test tokens do I need?</summary>
+          <ul>
+            <li>The <strong>buyer</strong> needs Sepolia test USDC for escrow, Sepolia ETH for deployment and funding, and HSK for job registration.</li>
+            <li>The <strong>provider</strong> needs HSK to submit the report.</li>
+            <li>The <strong>verifier</strong> needs HSK to record the checks and Sepolia ETH to release escrow.</li>
+          </ul>
+          <p>Get <a href="https://faucet.circle.com/">Sepolia test USDC</a>, <a href="https://ethereum.org/en/developers/docs/networks/#sepolia">Sepolia test ETH</a>, and <a href="https://docs.hskchain.net/docs/Build-on-HashKey-Chain/Tools/Faucet">HSK testnet gas</a> for the wallets that need them.</p>
+        </details>
+        <details>
+          <summary>How does the buyer fund and share the job?</summary>
+          <ol>
+            <li>In <strong>Job record</strong>, review the three addresses, amount, and deadlines. Select <strong>Deploy escrow · Sepolia</strong> and confirm the deployment in the buyer’s wallet.</li>
+            <li>Select <strong>Switch to HSK testnet</strong> if shown, then approve the network switch in your wallet. Next, select <strong>Register job · HSK</strong> and confirm the separate transaction. The job changes from <strong>Draft</strong> to <strong>Awaiting funding</strong> after registration.</li>
+            <li>Select <strong>Fund with test USDC · Sepolia</strong>. Approve the switch back to Sepolia if prompted, then confirm the transfer. Register and fund before <strong>Fund by</strong>, one hour after you prepare the job.</li>
+            <li>Use <strong>Copy job link</strong> and send the link to the provider and verifier. Send the verifier the Sepolia funding transaction hash shown under <strong>Funding receipt</strong>.</li>
+          </ol>
+        </details>
+        <details>
+          <summary>What if Register job is stuck?</summary>
+          <ul>
+            <li><strong>Wallet still on Sepolia.</strong> Open your wallet extension to approve any pending network request. You can also choose <strong>HSK testnet</strong> in the wallet. If the network is missing, use the <a href="https://docs.hskchain.net/docs/Build-on-HashKey-Chain/network-info">official HSK testnet network settings</a>.</li>
+            <li><strong>Waiting for confirmation.</strong> Open the wallet extension and check for the registration request. If the site shows <strong>Transaction pending</strong>, select <strong>Check pending transaction</strong> to check the submitted transaction.</li>
+            <li><strong>Still in Draft.</strong> Before <strong>Fund by</strong>, reopen the draft in the same browser with the buyer’s wallet. If <strong>Job record</strong> already shows an escrow address, continue at the network switch or registration step. If <strong>Fund by</strong> has passed, start a new draft with <strong>Prepare job</strong>.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>What goes in Job link or ID?</summary>
+          <p>Paste the full ProofThenPay link from <strong>Copy job link</strong> and select <strong>Open job</strong>. The link includes the Sepolia transfer references the provider and verifier need for the report. You can also paste the public <code>0x…</code> job ID from the <strong>Job</strong> row to view a registered job.</p>
+          <p>When the job opens, the page moves to <strong>Job record</strong>. If it cannot open the job, a message under the button explains what to check.</p>
+        </details>
+        <details>
+          <summary>How do the provider and verifier finish the job?</summary>
+          <ol>
+            <li>The verifier opens the job, enters the funding hash in <strong>Sepolia funding transaction</strong>, then selects <strong>Confirm funding · HSK</strong> once Sepolia finalizes the transaction.</li>
+            <li>The provider opens the job and selects <strong>Refresh</strong> to see <strong>Funded</strong>. Before <strong>Deliver by</strong>, select <strong>Submit transfer report · HSK</strong>, then <strong>Download report for verifier</strong>. Send the downloaded JSON file to the verifier.</li>
+            <li>The verifier refreshes the job, uploads the file under <strong>Provider report JSON</strong>, and selects <strong>Verify report · HSK</strong>. The app checks the file against the submitted report and reads the source receipts again.</li>
+            <li>If the report passes, select <strong>Authorize payout · Sepolia</strong> and approve the signature and release transaction. The HSK verification hash fills in automatically in the same browser. If the field is empty, paste the verification transaction hash.</li>
+            <li>After the release finalizes on Sepolia, select <strong>Record settlement · HSK</strong>. Paste the Sepolia release transaction hash if the field is empty.</li>
+          </ol>
+        </details>
+        <details>
+          <summary>What do I get at the end?</summary>
+          <p><strong>Job record</strong> shows a job ID, escrow address, balance, role addresses, deadlines, and the latest transaction link. With <strong>Paid</strong>, the provider receives the agreed test USDC. Recording settlement adds the outcome to the HSK registry.</p>
+          <p>If escrow stays open, the buyer can select <strong>Refund escrow · Sepolia</strong> after <strong>Refund from</strong>, one hour after the delivery deadline. The balance returns to the buyer and the escrow shows <strong>Refunded</strong>. The verifier can then record the refund on HSK using its Sepolia transaction hash.</p>
+        </details>
+        <details>
+          <summary>Why is my next action missing?</summary>
+          <p>Check that the connected account matches the role shown in <strong>Job record</strong>, then select <strong>Refresh</strong>. If a transaction is pending, use <strong>Check pending transaction</strong>. Funding and settlement must finalize on Sepolia before you can record them on HSK.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

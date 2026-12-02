@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ee">
+  <title>ProofThenPay — консоль проверки</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/console.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="frame top-inner">
+      <a class="wordmark" href="/" aria-label="ProofThenPay, главная">
+        <svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="currentColor"/><path d="M8 14.5l4 4 8-9" fill="none" stroke="#e4f791" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        ProofThenPay
+      </a>
+      <span class="mode" id="mode">Локальный режим</span>
+    </div>
+  </header>
+
+  <main class="frame">
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <h1 id="page-title">Проверка до оплаты</h1>
+        <p>Два агента, три перевода и одно решение. Сверьте отчёт поставщика с записями ERC-20 и проследите, куда ушли средства из escrow.</p>
+      </div>
+      <fieldset class="scenarios">
+        <legend>Сценарий проверки</legend>
+        <button type="button" data-scenario="accepted" aria-pressed="true">Корректный отчёт</button>
+        <button type="button" data-scenario="rejected" aria-pressed="false">Ошибка в сумме</button>
+      </fieldset>
+    </section>
+
+    <section class="verdict" aria-label="Результат проверки" aria-live="polite" aria-atomic="true">
+      <div class="verdict-copy">
+        <span id="decision-label" class="decision-label">Проверка отчёта</span>
+        <h2 id="decision-title">Загружаем доказательства</h2>
+        <p id="decision-detail">Сверяем данные выбранного сценария.</p>
+      </div>
+      <dl class="verdict-amount">
+        <dt id="amount-label">Сумма в escrow</dt>
+        <dd><span id="amount">0,06</span> <small>tUSDC</small></dd>
+      </dl>
+      <svg class="verdict-mark" width="116" height="116" viewBox="0 0 116 116" aria-hidden="true">
+        <path d="M12 27h57l35 35-34 34H12zM12 46h48l17 17-15 15H12M29 27v69M47 27v69M12 62h92" fill="none" stroke="currentColor" stroke-width="1"/>
+        <circle cx="69" cy="27" r="4" fill="currentColor"/><circle cx="104" cy="62" r="4" fill="currentColor"/><circle cx="70" cy="96" r="4" fill="currentColor"/>
+      </svg>
+    </section>
+
+    <p id="error" class="error" role="alert" hidden></p>
+
+    <div class="inspection" id="inspection" aria-busy="true">
+      <section aria-labelledby="checks-title">
+        <div class="section-heading"><h2 id="checks-title">Проверка переводов</h2><span id="check-count"></span></div>
+        <p class="section-note">Сумма из отчёта сравнивается с соответствующим событием <code>Transfer</code>.</p>
+        <table class="checks">
+          <thead><tr><th scope="col">Транзакция</th><th scope="col">В отчёте</th><th scope="col">В записи</th><th scope="col">Результат</th></tr></thead>
+          <tbody id="check-rows"></tbody>
+        </table>
+        <details class="proof" id="proof" hidden>
+          <summary>Хеши и адреса</summary>
+          <dl id="proof-fields"></dl>
+        </details>
+      </section>
+
+      <section class="settlement" aria-labelledby="settlement-title">
+        <div class="section-heading"><h2 id="settlement-title">Расчёт по заданию</h2></div>
+        <ol class="steps" id="steps"></ol>
+        <button id="export" class="export" type="button" disabled>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Скачать доказательства
+        </button>
+      </section>
+    </div>
+
+    <footer class="foot"><span>ProofThenPay</span><span id="footnote">Локальный прототип. Тестовый токен, без расчёта через HSP.</span></footer>
+  </main>
+</body>
+</html>

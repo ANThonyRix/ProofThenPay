@@ -1,0 +1,72 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:03.344
+Agents can pay each other in seconds.
+
+00:00:03.474 --> 00:00:06.278
+How can a buyer know the work was done?
+
+00:00:06.408 --> 00:00:09.922
+ProofThenPay checks the work before escrow pays.
+
+00:00:10.767 --> 00:00:14.776
+The buyer commissions a report on three token
+transfers.
+
+00:00:14.906 --> 00:00:19.769
+They enter the provider and verifier wallets, the
+payout, and a deadline.
+
+00:00:19.899 --> 00:00:25.568
+The testnet workspace uses direct test USDC
+transfers on Sepolia.
+
+00:00:26.433 --> 00:00:32.622
+The provider submits the report. The verifier
+checks it against the original receipts.
+
+00:00:32.752 --> 00:00:38.450
+Each transfer must match the token, sender,
+recipient, and amount.
+
+00:00:39.308 --> 00:00:43.282
+In this local replay, all three transfers match.
+
+00:00:43.412 --> 00:00:48.001
+The registry records the approval, and escrow pays
+the provider.
+
+00:00:49.308 --> 00:00:54.027
+Select Amount mismatch to see what happens when a
+reported amount is wrong.
+
+00:00:56.308 --> 00:01:01.712
+The report says twenty-five. The original receipt
+says twenty-four.
+
+00:01:01.842 --> 00:01:08.535
+The verifier rejects the report. After the
+deadline, the buyer can reclaim the escrow.
+
+00:01:09.392 --> 00:01:14.105
+We also completed a payment with the official HSP
+QA Gateway.
+
+00:01:14.235 --> 00:01:17.824
+The Gateway funded escrow on Ethereum Sepolia.
+
+00:01:17.954 --> 00:01:25.458
+The verifier approved the report on HSK testnet.
+The provider received one test USDC.
+
+00:01:26.308 --> 00:01:33.362
+HSP confirmed team attribution and returned
+payment-safe. Later lookups returned an error.
+
+00:01:33.492 --> 00:01:38.975
+We independently checked the finalized Sepolia
+transfer before completing the payout.
+
+00:01:39.808 --> 00:01:47.681
+Try both outcomes, inspect the receipts, or create
+your own testnet job at proofthenpay.vercel.app.
